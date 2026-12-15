@@ -20,6 +20,7 @@ import subprocess
 import urllib.request
 import urllib.error
 import time
+import datetime
 import base64
 import hmac
 import hashlib
@@ -314,5 +315,6 @@ def sync_date_to_gdrive(date_str):
 
 
 if __name__ == "__main__":
-    target = sys.argv[1] if len(sys.argv) > 1 else "2026-10-31"
+    default_today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d")
+    target = sys.argv[1] if len(sys.argv) > 1 else default_today
     sync_date_to_gdrive(target)

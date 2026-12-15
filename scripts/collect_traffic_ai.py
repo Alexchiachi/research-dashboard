@@ -503,12 +503,16 @@ def fallback_event(c: dict, category: str, rank: int) -> dict:
     title = translate_to_zh_tw(clean_title(c["title"]))
     snippet = translate_to_zh_tw(c.get("snippet", "")) if c.get("snippet") else ""
     src = c.get("source") or "當地媒體"
+    src_display = src
+    if any(re.search(p, src_display) for p, _ in FORBIDDEN_SCRIPTS):
+        translated_src = translate_to_zh_tw(src_display)
+        src_display = translated_src if not any(re.search(p, translated_src) for p, _ in FORBIDDEN_SCRIPTS) else "當地媒體"
     if snippet and len(snippet) >= 20:
         summary = snippet[:160]
     elif c.get("query"):
-        summary = f"「{translate_to_zh_tw(c['query'])}」登上{c['region']}熱搜，{src}報導：{title}。"
+        summary = f"「{translate_to_zh_tw(c['query'])}」登上{c['region']}熱搜，{src_display}報導：{title}。"
     else:
-        summary = f"{src}報導：{title}。"
+        summary = f"{src_display}報導：{title}。"
     return {
         "region": c["region"], "category": category, "rank": rank,
         "title": title, "summary": summary,

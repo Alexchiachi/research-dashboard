@@ -53,7 +53,8 @@ MEDIA_FEEDS = {
     ],
     "日本": [
         ("朝日新聞", "https://www.asahi.com/rss/asahi/newsheadlines.rdf"),
-        ("毎日新聞", "https://mainichi.jp/rss/etc/mainichi-flash.rss"),
+        ("Yahoo!ニュース 主要", "https://news.yahoo.co.jp/rss/topics/top-picks.xml"),
+        ("Yahoo!ニュース 經濟", "https://news.yahoo.co.jp/rss/topics/business.xml"),
         ("Japan Times", "https://www.japantimes.co.jp/feed/"),
     ],
     "韓國": [
